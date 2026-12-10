@@ -39,6 +39,11 @@ VOICES = [
     ).split(",")
     if value.strip()
 ]
+LANGUAGES = [
+    value.strip()
+    for value in os.getenv("LANGUAGES", "de,en,zh,ja,ko,fr,ru,pt,es,it").split(",")
+    if value.strip()
+]
 CHUNK_BYTES = 8192
 
 
@@ -110,7 +115,7 @@ class QwenTtsHandler(AsyncEventHandler):
                 installed=True,
                 description=f"Qwen CustomVoice speaker {voice}",
                 version=None,
-                languages=["en", "zh"],
+                languages=LANGUAGES,
             )
             for voice in VOICES
         ]
