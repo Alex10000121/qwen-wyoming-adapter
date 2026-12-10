@@ -1,0 +1,25 @@
+services:
+  qwen-wyoming-adapter:
+    build:
+      context: .
+      platforms:
+        - linux/arm64
+    image: qwen-wyoming-adapter:arm64
+    container_name: qwen-wyoming-adapter
+    restart: unless-stopped
+    ports:
+      - "10200:10200"
+    environment:
+      API_BASE_URL: ${API_BASE_URL:-http://192.168.4.111:8003/v1}
+      API_KEY: ${API_KEY:-}
+      MODEL: ${MODEL:-Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice}
+      TIMEOUT: ${TIMEOUT:-180}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      HOST: 0.0.0.0
+      PORT: 10200
+      TTS_PATH: ${TTS_PATH:-/audio/speech}
+      VOICE_FIELD: ${VOICE_FIELD:-voice}
+      RESPONSE_FORMAT: ${RESPONSE_FORMAT:-wav}
+      DEFAULT_VOICE: ${DEFAULT_VOICE:-Vivian}
+      VOICES: ${VOICES:-Vivian,Serena,Uncle_Fu,Dylan,Eric,Ryan,Aiden,Ono_Anna,Sohee}
+      SAMPLE_RATE: ${SAMPLE_RATE:-24000}
